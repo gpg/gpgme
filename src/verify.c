@@ -263,7 +263,12 @@ prepare_new_sig (op_data_t opd)
          next possible signature. */
       sig = opd->current_sig;
       memset (sig, 0, sizeof *sig);
-      assert (opd->result.signatures == sig);
+      if (opd->result.signatures != sig)
+        {
+          _gpgme_debug (NULL, DEBUG_INIT, -1, NULL, NULL, NULL,
+                        "gpgme:%s:%d: error detected", __func__, __LINE__);
+          return gpg_error (GPG_ERR_INV_DATA);
+        }
     }
   else
     {
